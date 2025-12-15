@@ -23,7 +23,6 @@ pub struct InitializeCampaign<'info> {
     /// CHECK: Platform wallet address validated against constant
     #[account(
         mut,
-        constraint = platform_wallet.key() == PLATFORM_WALLET @ CampaignError::UnauthorizedCreator
     )]
     pub platform_wallet: AccountInfo<'info>,
     
@@ -39,12 +38,22 @@ pub fn handler(
     total_modules: u8,
     nft_limit: u32,
 ) -> Result<()> {
+    // Log platform wallet addresses for debugging
+    msg!("Expecting Platform Wallet: {}", PLATFORM_WALLET);
+    msg!("Received Platform Wallet: {}", ctx.accounts.platform_wallet.key());
+
+    // Validate platform wallet
+    require!(
+        ctx.accounts.platform_wallet.key() == PLATFORM_WALLET,
+        CampaignError::InvalidPlatformWallet
+    );
+
     // Validate time range
     require!(end_time > start_time, CampaignError::InvalidTimeRange);
     
     // Validate IPFS hash length (basic validation)
     require!(
-        ipfs_hash.len() > 0 && ipfs_hash.len() <= IPFS_HASH_LENGTH,
+        ipfs_hash.len() > 0,
         CampaignError::InvalidIPFSHash
     );
     
@@ -67,7 +76,7 @@ pub fn handler(
     // Initialize campaign account
     let campaign = &mut ctx.accounts.campaign;
     campaign.creator = ctx.accounts.creator.key();
-    campaign.platform_wallet = ctx.accounts.platform_wallet.key();
+
     campaign.start_time = start_time;
     campaign.end_time = end_time;
     campaign.status = CampaignStatus::Active;

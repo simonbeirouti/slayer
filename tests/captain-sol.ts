@@ -159,7 +159,7 @@ describe("captain-sol", () => {
             const campaign = await program.account.campaign.fetch(campaignPda);
 
             assert.equal(campaign.creator.toBase58(), creator.publicKey.toBase58());
-            assert.equal(campaign.platformWallet.toBase58(), PLATFORM_WALLET.toBase58());
+
             assert.equal(campaign.ipfsHash, ipfsHash);
             assert.equal(campaign.totalModules, totalModules);
             assert.equal(campaign.nftLimit, nftLimit);

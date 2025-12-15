@@ -11,6 +11,9 @@ pub enum CampaignError {
     #[msg("Only the campaign creator can perform this action")]
     UnauthorizedCreator,
     
+    #[msg("Invalid platform wallet address provided")]
+    InvalidPlatformWallet,
+    
     #[msg("This module has already been completed")]
     ModuleAlreadyCompleted,
     

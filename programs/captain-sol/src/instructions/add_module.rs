@@ -43,7 +43,7 @@ pub fn handler(
     
     // Validate IPFS hash
     require!(
-        ipfs_hash.len() > 0 && ipfs_hash.len() <= IPFS_HASH_LENGTH,
+        ipfs_hash.len() > 0,
         CampaignError::InvalidIPFSHash
     );
     
